@@ -264,6 +264,11 @@ let unopt dfl = function
   | Some x -> x
   | None   -> dfl
 
+module StringSet = Map.Make(struct
+  type t = string
+  let  compare = (Pervasives.compare : t -> t -> int)
+end)
+
 module StringMap = Map.Make(struct
   type t = string
   let  compare = (Pervasives.compare : t -> t -> int)
@@ -284,4 +289,8 @@ struct
     match x with
       | None   -> None
       | Some x -> Some (f x)
+end
+
+module UID = struct
+  type uid = unit ref
 end
