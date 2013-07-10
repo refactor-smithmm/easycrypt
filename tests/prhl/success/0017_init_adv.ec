@@ -10,7 +10,8 @@ module type Adv (O:Or) = {
 }. 
 
 module O = { 
-  fun o (x:int) : int = { return x; }
+  var w:int
+  fun o (x:int) : int = { return x + w; }
 }.
 
 module G (A:Adv) = { 
@@ -25,16 +26,16 @@ module G (A:Adv) = {
   }
 }.
 
-lemma foo3 : forall (A<:Adv), 
-  equiv[G(A).main ~ G(A).main : true ==> ={res} && (glob A){1} = (glob A){2}].
+lemma foo3 : forall (A<:Adv{O}), 
+  equiv[G(A).main ~ G(A).main : ={O.w} ==> ={res} && (glob A){1} = (glob A){2}].
 intros A.
 fun.
-call (_ : ={x} /\ (glob A){1} = (glob A){2} ==>
+call (_ : ={x,O.w} /\ (glob A){1} = (glob A){2} ==>
          ={res} /\ (glob A){1} = (glob A){2}).
-fun true;[trivial | trivial | ].
+fun (={O.w});[trivial | trivial | ].
 fun;skip;trivial.
-call (_ : true ==> ={res} /\ (glob A){1} = (glob A){2}).
-fun true;try skip;trivial.
+call (_ : ={O.w} ==> ={res} /\ (glob A){1} = (glob A){2}).
+fun (={O.w}) ;try skip;trivial.
 skip;trivial.
 save.
 
