@@ -266,7 +266,7 @@ end Equiv_Dapply.
     using the lemmas proved about dprod and dapply *)
 
 (*************************************************************************)
-(* Then for sample_dh_random *)
+(* First for sample_dh_random *)
 clone Equiv_Dprod as E1_ra
   with type a = gf_q, type b = gf_q, op da = Dgf_q.dgf_q, op db = Dgf_q.dgf_q.
 
@@ -365,23 +365,29 @@ lemma Eq_Sample_DH_distr_random:
 proof strict.
   bypr (res{1}) (res{2}). by smt.
   intros=> a &m1 &m2 _.
-  cut -> :  Pr[Sample_DH.sample_dh_random() @ &m1 : a = res] = Pr[T1_left.sample_dh_random() @ &m1 : a = res].
+  cut -> :   Pr[Sample_DH.sample_dh_random() @ &m1 : a = res]
+           = Pr[T1_left.sample_dh_random() @ &m1 : a = res].
   by equiv_deno Eq_Sample_DH_T1_left => // ; smt.
-  cut -> : Pr[T1_left.sample_dh_random() @ &m1 : a = res] = Pr[T1_right.sample_dh_random() @ &m1 : a = res].
+  cut -> :   Pr[T1_left.sample_dh_random() @ &m1 : a = res]
+           = Pr[T1_right.sample_dh_random() @ &m1 : a = res].
   by equiv_deno Eq_T1_left_T1_right => // ; smt.
-  cut -> : Pr[T1_right.sample_dh_random() @ &m1 : a = res] = Pr[T2_left.sample_dh_random() @ &m1 : a = res].
+  cut -> :   Pr[T1_right.sample_dh_random() @ &m1 : a = res]
+           = Pr[T2_left.sample_dh_random() @ &m1 : a = res].
   by equiv_deno Eq_T1_right_T2_left => // ; smt.
-  cut -> : Pr[T2_left.sample_dh_random() @ &m1 : a = res] = Pr[T2_right.sample_dh_random() @ &m1 : a = res].
+  cut -> :   Pr[T2_left.sample_dh_random() @ &m1 : a = res]
+           = Pr[T2_right.sample_dh_random() @ &m1 : a = res].
   by equiv_deno Eq_T2_left_T2_right => // ; smt.
-  cut -> : Pr[T2_right.sample_dh_random() @ &m1 : a = res] = Pr[T3_left.sample_dh_random() @ &m1 : a = res].
+  cut -> :   Pr[T2_right.sample_dh_random() @ &m1 : a = res]
+           = Pr[T3_left.sample_dh_random() @ &m1 : a = res].
   by equiv_deno Eq_T2_right_T3_left => // ; smt.
-  cut -> : Pr[T3_left.sample_dh_random() @ &m1 : a = res] = Pr[T3_right.sample_dh_random() @ &m2 : a = res].
+  cut -> :   Pr[T3_left.sample_dh_random() @ &m1 : a = res]
+           = Pr[T3_right.sample_dh_random() @ &m2 : a = res].
   by equiv_deno Eq_T3_left_T3_right => // ; smt.
   by equiv_deno Eq_T3_right_Sample_DH_distr => // ; smt.
 qed.
 
 (*************************************************************************)
-(* First for sample_dh_random *)
+(* Then for sample_dh_real *)
 clone Equiv_Dprod as E1_re
   with type a = gf_q, type b = gf_q, op da = Dgf_q.dgf_q, op db = Dgf_q.dgf_q.
 
@@ -427,7 +433,8 @@ qed.
 lemma Eq_S1_right_S2_left:
   equiv[ S1_right.sample_dh_real ~ S2_left.sample_dh_real : true ==> ={res} ].
 proof strict.
-  fun. inline  E1_re.Sample_dprod.sample. inline E2_re.Sample_then_apply.sample. wp. rnd. skip. smt.
+  fun. inline  E1_re.Sample_dprod.sample. inline E2_re.Sample_then_apply.sample.
+  wp. rnd. skip. smt.
 qed.
 
 lemma Eq_S2_left_S2_right:
@@ -448,19 +455,19 @@ lemma Eq_Sample_DH_distr_real:
 proof strict.
   bypr (res{1}) (res{2}). by smt.
   intros=> a &m1 &m2 _.
-  cut -> :  Pr[Sample_DH.sample_dh_real() @ &m1 : a = res] = Pr[S1_left.sample_dh_real() @ &m1 : a = res].
+  cut -> :   Pr[Sample_DH.sample_dh_real() @ &m1 : a = res]
+           = Pr[S1_left.sample_dh_real() @ &m1 : a = res].
   by equiv_deno Eq_Sample_DH_S1_left => // ; smt.
-  cut -> : Pr[S1_left.sample_dh_real() @ &m1 : a = res] = Pr[S1_right.sample_dh_real() @ &m1 : a = res].
+  cut -> :   Pr[S1_left.sample_dh_real() @ &m1 : a = res]
+           = Pr[S1_right.sample_dh_real() @ &m1 : a = res].
   by equiv_deno Eq_S1_left_S1_right => // ; smt.
-  cut -> : Pr[S1_right.sample_dh_real() @ &m1 : a = res] = Pr[S2_left.sample_dh_real() @ &m1 : a = res].
+  cut -> :   Pr[S1_right.sample_dh_real() @ &m1 : a = res]
+           = Pr[S2_left.sample_dh_real() @ &m1 : a = res].
   by equiv_deno Eq_S1_right_S2_left => // ; smt.
-  cut -> : Pr[S2_left.sample_dh_real() @ &m1 : a = res] = Pr[S2_right.sample_dh_real() @ &m1 : a = res].
+  cut -> :   Pr[S2_left.sample_dh_real() @ &m1 : a = res]
+           = Pr[S2_right.sample_dh_real() @ &m1 : a = res].
   by equiv_deno Eq_S2_left_S2_right => // ; smt.
-  cut -> : Pr[T2_right.sample_dh_real() @ &m1 : a = res] = Pr[T3_left.sample_dh_real() @ &m1 : a = res].
-  by equiv_deno Eq_S2_right_S3_left => // ; smt.
-  cut -> : Pr[T3_left.sample_dh_real() @ &m1 : a = res] = Pr[T3_right.sample_dh_real() @ &m2 : a = res].
-  by equiv_deno Eq_S3_left_S3_right => // ; smt.
-  by equiv_deno Eq_S3_right_Sample_DH_distr => // ; smt.
+  by equiv_deno Eq_S2_right_Sample_DH_distr => // ; smt.
 qed.
 
 lemma Eq_DDH_real_distr:
