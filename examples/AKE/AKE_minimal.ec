@@ -276,8 +276,6 @@ lemma Eq_AKE_3_AKE_3__1_bad_esk_norev(A <: Adv):
 proof strict.
   fun.
   inline AKE_3(A).init.
-  swap {1} 26 3.
-  swap {2} 26 3.
   (* 1: this takes about 5 seconds *)
   seq 11 11:
     ( ={b,pks,t_idx,key,keyo,b',i,sidx, sidxs,ska,pka}).
